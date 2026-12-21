@@ -121,6 +121,9 @@
   .cta h2{max-width:720px;margin:0 auto 18px}
   .cta p{color:var(--mute);margin:0 auto 38px;max-width:460px;font-size:17px}
 
+  .cta .app{margin-top:54px;padding-top:34px;border-top:1px solid var(--line2);max-width:460px;margin-left:auto;margin-right:auto}
+  .cta .app p{font-size:15px;margin:0 auto 18px}
+  .cta .stores{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
   footer{border-top:1px solid var(--line);padding:46px 0 110px;text-align:center;color:var(--mute);font-size:var(--label-size);letter-spacing:.1em;line-height:1.8}
   footer img{height:64px;margin:0 auto 18px;display:block;opacity:.95}
 
@@ -165,6 +168,7 @@
     .map{min-height:240px}
     .cta p{font-size:16px;margin-bottom:30px}
     .cta .btn{width:100%}
+    .cta .stores{flex-direction:column}
     footer{padding-bottom:120px}
   }
   @media(max-width:360px){.hero h1{font-size:34px}.btn{padding-left:20px;padding-right:20px}}
@@ -286,6 +290,13 @@
     <h2>Pronto para o seu <em>próximo corte</em>?</h2>
     <p>Garanta o seu horário e chegue com tempo de sobra para a melhor versão do seu visual.</p>
     <a class="btn solid" data-cta="final" href="#" data-wa>Agendar horário</a>
+    <div class="app">
+      <p>Prefere agendar pelo celular? Baixe o aplicativo AppBarber.</p>
+      <div class="stores">
+        <a class="btn ghost sm" data-cta="app-ios" href="https://apps.apple.com/br/app/id6450795073" target="_blank" rel="noopener">App Store</a>
+        <a class="btn ghost sm" data-cta="app-android" href="https://play.google.com/store/apps/details?id=br.com.starapp.appbarbercli" target="_blank" rel="noopener">Google Play</a>
+      </div>
+    </div>
   </div>
 </section>
 
