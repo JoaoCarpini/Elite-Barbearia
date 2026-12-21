@@ -87,6 +87,11 @@
   .ph::before{top:12px;left:12px;border-right:0;border-bottom:0}
   .ph::after{bottom:12px;right:12px;border-left:0;border-top:0}
 
+  .ph.photo{padding:0;overflow:hidden}
+  .ph.photo::before,.ph.photo::after{display:none}
+  .ph.photo img{width:100%;height:100%;object-fit:cover;mix-blend-mode:normal;display:block}
+  #sobre .ph.photo img{object-position:30% 40%}
+
   /* GALLERY */
   .gallery{display:grid;gap:14px;margin-top:54px;grid-template-columns:repeat(2,1fr)}
   @media(min-width:800px){.gallery{grid-template-columns:repeat(4,1fr)}}
@@ -186,7 +191,7 @@
         <div class="pillar"><span class="n">03</span><div><b>Para toda a família</b><span>Do corte baby ao visual completo.</span></div></div>
       </div>
     </div>
-    <div class="ph reveal">Foto do barbeiro<br>ou do ambiente</div>
+    <div class="ph photo reveal"><img src="foto-barbeiro.jpg" alt="Barbeiro atendendo um cliente" loading="lazy"></div>
   </div>
 </section>
 
@@ -198,7 +203,7 @@
       <p class="lead">Veja o resultado antes de agendar.</p>
     </div>
     <div class="gallery reveal">
-      <div class="ph">Foto 1</div><div class="ph">Foto 2</div><div class="ph">Foto 3</div><div class="ph">Foto 4</div>
+      <div class="ph photo"><img src="foto-ambiente.jpg" alt="Bancada da Elite Barbearia com os equipamentos" loading="lazy"></div><div class="ph">Foto 2</div><div class="ph">Foto 3</div><div class="ph">Foto 4</div>
     </div>
   </div>
 </section>
