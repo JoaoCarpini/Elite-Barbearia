@@ -329,7 +329,7 @@
     function mark(i){ cur = i; Array.prototype.forEach.call(dots.children, function(el,k){ el.classList.toggle("on", k === i); }); }
     function go(i){ gal.scrollTo({left: slides[i].offsetLeft - padL(), behavior: reduce ? "auto" : "smooth"}); mark(i); }
     function tick(){ if (!visible || !scrolls()) return; go((nearest() + 1) % slides.length); }
-    function start(){ stop(); timer = setInterval(tick, 3500); }
+    function start(){ stop(); timer = setInterval(tick, 2200); }
     function stop(){ if (timer){ clearInterval(timer); timer = null; } }
     function pauseThenResume(){ stop(); clearTimeout(idle); idle = setTimeout(start, 2500); }
     gal.addEventListener("scroll", function(){ mark(nearest()); }, {passive:true});
