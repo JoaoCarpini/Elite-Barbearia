@@ -28,7 +28,10 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{background:var(--bg) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .14 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");color:var(--ink);font-family:var(--sans);font-size:17px;font-weight:400;line-height:1.65;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+  .grain{position:fixed;left:0;top:0;width:100%;height:calc(100% + 720px);z-index:-1;pointer-events:none;will-change:transform}
+  .grain.a{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .075 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");background-size:240px 240px}
+  .grain.b{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='360'><filter id='n' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .055 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");background-size:360px 360px}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;font-weight:400;line-height:1.65;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
   h1,h2,h3{font-family:var(--serif);font-weight:500;text-transform:uppercase;line-height:1.05;letter-spacing:.01em;font-variant-numeric:lining-nums;text-wrap:balance}
   a{color:inherit;text-decoration:none}
   img{mix-blend-mode:lighten}
@@ -195,6 +198,7 @@
 </style>
 </head>
 <body>
+<div class="grain a" aria-hidden="true"></div><div class="grain b" aria-hidden="true"></div>
 
 <header class="top">
   <div class="wrap">
@@ -361,6 +365,20 @@
     a.removeAttribute("target"); a.removeAttribute("rel");
   })();
   var sticky = document.querySelector(".sticky");
+  // Textura em parallax: duas camadas de granulado andam em velocidades diferentes ao rolar
+  (function(){
+    var a=document.querySelector(".grain.a"), b=document.querySelector(".grain.b");
+    if(!a||!b||(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)) return;
+    var ticking=false;
+    function paint(){
+      var y=window.scrollY||0;
+      a.style.transform="translate3d(0,"+(-((y*0.35)%240))+"px,0)";
+      b.style.transform="translate3d(0,"+(-((y*0.7)%360))+"px,0)";
+      ticking=false;
+    }
+    window.addEventListener("scroll",function(){ if(!ticking){ticking=true;requestAnimationFrame(paint);} },{passive:true});
+    paint();
+  })();
   function toggleSticky(){ sticky.classList.toggle("show", window.scrollY > 520); }
   window.addEventListener("scroll", toggleSticky, {passive:true}); toggleSticky();
 
