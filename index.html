@@ -112,6 +112,9 @@
   .hours li span:last-child{color:var(--ink)}
   .map{min-height:300px;height:100%;background:linear-gradient(160deg,#101010,#060606);border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;color:#6c6860;font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:24px}
 
+  .map{padding:0;overflow:hidden}
+  .map iframe{width:100%;height:100%;min-height:320px;border:0;filter:grayscale(1) invert(.92) contrast(.9);display:block}
+
   /* CTA */
   .cta{text-align:center;border-top:1px solid var(--line);background:radial-gradient(55% 80% at 50% 100%,rgba(201,182,138,.1),transparent 70%)}
   .cta h2{max-width:720px;margin:0 auto 18px}
@@ -269,9 +272,10 @@
           <li><span>Domingo</span><span>Fechado</span></li>
         </ul>
         <h3 style="margin-top:36px">Endereço</h3>
-        <p class="lead">Rua e número a confirmar, Porto Ferreira, SP.</p>
+        <p class="lead">Rua Francisco Prado, 680<br>Centro · Porto Ferreira, SP<br>CEP 13660-053</p>
+        <a class="btn ghost sm" style="margin-top:22px" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Rua+Francisco+Prado+680+Centro+Porto+Ferreira+SP">Como chegar</a>
       </div>
-      <div class="map">Mapa do Google<br>com o endereço real</div>
+      <div class="map"><iframe title="Localização da Elite Barbearia" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Rua+Francisco+Prado+680+Centro+Porto+Ferreira+SP+13660-053&output=embed"></iframe></div>
     </div>
   </div>
 </section>
