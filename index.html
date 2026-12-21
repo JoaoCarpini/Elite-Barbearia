@@ -318,7 +318,7 @@
     slides.forEach(function(){ dots.appendChild(document.createElement("i")); });
     gal.parentNode.insertBefore(dots, gal.nextSibling);
     var timer = null, idle = null, visible = false, cur = 0;
-    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; // só troca a rolagem suave por salto; o automático continua
     function scrolls(){ return gal.scrollWidth > gal.clientWidth + 4; }
     function padL(){ return parseFloat(getComputedStyle(gal).paddingLeft) || 0; }
     function nearest(){
@@ -327,15 +327,15 @@
       return best;
     }
     function mark(i){ cur = i; Array.prototype.forEach.call(dots.children, function(el,k){ el.classList.toggle("on", k === i); }); }
-    function go(i){ gal.scrollTo({left: slides[i].offsetLeft - padL(), behavior: "smooth"}); mark(i); }
+    function go(i){ gal.scrollTo({left: slides[i].offsetLeft - padL(), behavior: reduce ? "auto" : "smooth"}); mark(i); }
     function tick(){ if (!visible || !scrolls()) return; go((nearest() + 1) % slides.length); }
-    function start(){ stop(); if (reduce) return; timer = setInterval(tick, 3500); }
+    function start(){ stop(); timer = setInterval(tick, 3500); }
     function stop(){ if (timer){ clearInterval(timer); timer = null; } }
-    function pauseThenResume(){ stop(); clearTimeout(idle); idle = setTimeout(start, 6000); }
+    function pauseThenResume(){ stop(); clearTimeout(idle); idle = setTimeout(start, 2500); }
     gal.addEventListener("scroll", function(){ mark(nearest()); }, {passive:true});
     ["touchstart","pointerdown","wheel"].forEach(function(ev){ gal.addEventListener(ev, pauseThenResume, {passive:true}); });
     if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function(es){ visible = es[0].isIntersecting; }, {threshold:.4}).observe(gal);
+      new IntersectionObserver(function(es){ visible = es[0].isIntersecting; }, {threshold:.15}).observe(gal);
     } else { visible = true; }
     mark(0); start();
   })();
