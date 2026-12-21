@@ -4,101 +4,134 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
 <title>Elite Barbearia | Porto Ferreira (exemplo)</title>
 <meta name="description" content="Exemplo de página para a Elite Barbearia, Porto Ferreira.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#000000; --bg2:#121212; --line:#262626;
-    --ink:#f5f2ec; --mute:#a8a49c; --accent:#d8cdb8;
+    --bg:#000; --bg2:#0b0b0b; --line:#1f1f1f; --line2:#2e2e2e;
+    --ink:#f4f1ea; --mute:#9a968d; --gold:#c9b68a; --gold2:#e3d4ae;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
-  h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:700;line-height:1.15}
+  body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:500;line-height:1.12;letter-spacing:-.01em}
   a{color:inherit;text-decoration:none}
-  .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
-  section{padding:72px 0;border-top:1px solid var(--line)}
-  .eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
-  h2{font-size:clamp(28px,5vw,40px);margin-bottom:12px}
-  .lead{color:var(--mute);max-width:560px}
+  img{mix-blend-mode:lighten}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+  section{padding:110px 0;position:relative}
+  .eyebrow{font-size:11px;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);margin-bottom:22px;display:flex;align-items:center;gap:14px}
+  .eyebrow::before{content:"";width:34px;height:1px;background:var(--gold)}
+  h2{font-size:clamp(32px,5vw,52px);margin-bottom:18px}
+  h2 em{font-style:italic;color:var(--gold2)}
+  .lead{color:var(--mute);max-width:540px;font-size:17px}
+  .center{text-align:center}
+  .center .eyebrow{justify-content:center}
+  .center .eyebrow::after{content:"";width:34px;height:1px;background:var(--gold)}
+  .center .lead{margin:0 auto}
 
-  .example{background:var(--accent);color:#111;text-align:center;font-size:12px;padding:7px 12px;letter-spacing:.04em}
+  .example{background:#0d0d0d;color:var(--mute);text-align:center;font-size:11px;padding:8px 14px;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid var(--line)}
 
-  header.top{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-  header.top img{height:40px;width:40px;object-fit:cover;border-radius:50%;background:#000}
-  header.top nav{display:flex;gap:22px;font-size:14px;color:var(--mute)}
-  header.top nav a:hover{color:var(--ink)}
-  @media(max-width:640px){header.top nav{display:none}}
+  /* NAV */
+  header.top{position:sticky;top:0;z-index:40;background:rgba(0,0,0,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:84px}
+  header.top .brand img{height:58px;width:auto;display:block}
+  header.top nav{display:flex;gap:38px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+  header.top nav a{transition:color .2s}
+  header.top nav a:hover{color:var(--gold2)}
+  @media(max-width:860px){header.top nav{display:none}header.top .wrap{height:76px}header.top .brand img{height:50px}}
 
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 26px;border-radius:2px;font-weight:600;font-size:15px;letter-spacing:.02em;transition:.2s;border:1px solid var(--ink);cursor:pointer}
-  .btn.solid{background:var(--ink);color:#0a0a0a}
-  .btn.solid:hover{background:var(--accent);border-color:var(--accent)}
-  .btn.ghost{background:transparent;color:var(--ink)}
-  .btn.ghost:hover{background:var(--ink);color:#0a0a0a}
-  .btn svg{width:18px;height:18px;fill:currentColor}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:17px 34px;font-weight:500;font-size:12px;letter-spacing:.2em;text-transform:uppercase;transition:.25s;border:1px solid var(--gold);cursor:pointer;font-family:'Inter',sans-serif}
+  .btn.solid{background:var(--gold);color:#0a0a0a}
+  .btn.solid:hover{background:var(--gold2);border-color:var(--gold2)}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line2)}
+  .btn.ghost:hover{border-color:var(--gold);color:var(--gold2)}
+  .btn.sm{padding:12px 22px;font-size:11px}
+  .btn svg{width:17px;height:17px;fill:currentColor}
 
-  .hero{padding:64px 0 80px;text-align:center;border-top:0}
-  .hero img.logo{width:min(320px,70vw);margin:0 auto 18px;display:block}
-  .hero h1{font-size:clamp(32px,7vw,56px);max-width:760px;margin:0 auto 18px}
-  .hero p{color:var(--mute);max-width:520px;margin:0 auto 30px}
-  .hero .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-  .hero small{display:block;margin-top:22px;color:var(--mute);font-size:13px}
+  /* HERO */
+  .hero{padding:96px 0 120px;text-align:center;overflow:hidden;border-bottom:1px solid var(--line)}
+  .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 38%,rgba(201,182,138,.13),transparent 70%);pointer-events:none}
+  .hero .wrap{position:relative}
+  .hero img.logo{width:min(440px,78vw);margin:0 auto 38px;display:block}
+  .hero .rule{width:1px;height:56px;background:linear-gradient(var(--gold),transparent);margin:0 auto 30px}
+  .hero h1{font-size:clamp(36px,6.4vw,74px);max-width:900px;margin:0 auto 26px}
+  .hero h1 em{font-style:italic;color:var(--gold2)}
+  .hero p.sub{color:var(--mute);max-width:480px;margin:0 auto 42px;font-size:17px}
+  .hero .actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .hero .loc{margin-top:54px;font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--mute)}
 
-  .grid{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:34px}
-  .services{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-  .card{background:var(--bg);padding:30px 26px}
-  .card h3{font-size:22px;margin-bottom:8px}
-  .card .meta{display:flex;gap:14px;align-items:baseline;margin-bottom:18px}.card .price{font-size:20px;color:var(--ink);font-weight:600}.card .time{color:var(--mute);font-size:14px}
-  .card a{font-size:14px;color:var(--accent);border-bottom:1px solid transparent}
-  .card a:hover{border-color:var(--accent)}
+  /* SERVICES */
+  .menu{margin-top:56px;border-top:1px solid var(--line2)}
+  .row{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:28px;padding:28px 6px;border-bottom:1px solid var(--line2);transition:background .25s,padding .25s}
+  .row:hover{background:var(--bg2);padding-left:20px;padding-right:20px}
+  .row h3{font-size:clamp(20px,2.6vw,27px);margin-bottom:2px}
+  .row .time{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+  .row .price{font-family:'Playfair Display',Georgia,serif;font-size:clamp(22px,2.8vw,30px);color:var(--gold2);white-space:nowrap}
+  @media(max-width:640px){.row{grid-template-columns:1fr auto;gap:10px 18px}.row .btn{grid-column:1/-1;justify-self:stretch}}
 
-  .about{display:grid;gap:40px;grid-template-columns:1fr}
-  @media(min-width:800px){.about{grid-template-columns:1fr 1fr;align-items:center}}
-  .about ul{list-style:none;margin-top:22px}
-  .about li{padding:12px 0;border-bottom:1px solid var(--line);color:var(--mute)}
-  .about li b{color:var(--ink);font-weight:600}
-  .ph{aspect-ratio:4/5;background:linear-gradient(135deg,#161616,#0d0d0d);border:1px dashed #3a3a3a;display:flex;align-items:center;justify-content:center;text-align:center;color:#6d6a63;font-size:13px;padding:18px}
+  /* ABOUT */
+  .about{display:grid;gap:70px;grid-template-columns:1fr}
+  @media(min-width:900px){.about{grid-template-columns:1.05fr .95fr;align-items:center}}
+  .pillars{margin-top:38px;display:grid;gap:0}
+  .pillar{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:20px 0;border-top:1px solid var(--line2)}
+  .pillar:last-child{border-bottom:1px solid var(--line2)}
+  .pillar .n{font-family:'Playfair Display',serif;color:var(--gold);font-size:20px}
+  .pillar b{font-weight:500;color:var(--ink);display:block;font-size:16px;margin-bottom:2px}
+  .pillar span{color:var(--mute);font-size:15px}
+  .ph{position:relative;aspect-ratio:4/5;background:linear-gradient(160deg,#121212,#050505);border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;text-align:center;color:#6c6860;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:24px}
+  .ph::before,.ph::after{content:"";position:absolute;width:22px;height:22px;border:1px solid var(--gold);opacity:.7}
+  .ph::before{top:12px;left:12px;border-right:0;border-bottom:0}
+  .ph::after{bottom:12px;right:12px;border-left:0;border-top:0}
 
-  .gallery{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));background:transparent;border:0;gap:12px}
-  .gallery .ph{aspect-ratio:1/1}
+  /* GALLERY */
+  .gallery{display:grid;gap:14px;margin-top:54px;grid-template-columns:repeat(2,1fr)}
+  @media(min-width:800px){.gallery{grid-template-columns:repeat(4,1fr)}}
+  .gallery .ph{aspect-ratio:3/4}
 
-  .info{display:grid;gap:30px;grid-template-columns:1fr;margin-top:34px}
-  @media(min-width:800px){.info{grid-template-columns:1fr 1fr}}
-  .info h3{font-size:20px;margin-bottom:10px}
+  /* LOCAL */
+  .info{display:grid;gap:60px;grid-template-columns:1fr;margin-top:56px}
+  @media(min-width:900px){.info{grid-template-columns:1fr 1fr}}
+  .info h3{font-size:24px;margin-bottom:16px}
   .hours{list-style:none}
-  .hours li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);color:var(--mute);font-size:15px}
+  .hours li{display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid var(--line2);color:var(--mute);font-size:15px}
   .hours li span:last-child{color:var(--ink)}
-  .map{aspect-ratio:16/10;background:#101010;border:1px dashed #3a3a3a;display:flex;align-items:center;justify-content:center;color:#6d6a63;font-size:13px;text-align:center;padding:18px}
+  .map{min-height:300px;height:100%;background:linear-gradient(160deg,#101010,#060606);border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;color:#6c6860;font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:24px}
 
-  .cta{text-align:center}
-  .cta h2{max-width:620px;margin:0 auto 14px}
-  .cta p{color:var(--mute);margin:0 auto 28px;max-width:480px}
+  /* CTA */
+  .cta{text-align:center;border-top:1px solid var(--line);background:radial-gradient(55% 80% at 50% 100%,rgba(201,182,138,.1),transparent 70%)}
+  .cta h2{max-width:720px;margin:0 auto 18px}
+  .cta p{color:var(--mute);margin:0 auto 38px;max-width:460px;font-size:17px}
 
-  footer{border-top:1px solid var(--line);padding:30px 0 90px;text-align:center;color:var(--mute);font-size:13px}
+  footer{border-top:1px solid var(--line);padding:46px 0 110px;text-align:center;color:var(--mute);font-size:12px;letter-spacing:.12em}
+  footer img{height:64px;margin:0 auto 18px;display:block;opacity:.95}
 
-  .sticky{position:fixed;left:14px;right:14px;bottom:14px;z-index:30}
-  .sticky .btn{width:100%;box-shadow:0 8px 30px rgba(0,0,0,.6)}
-  @media(min-width:800px){.sticky{left:auto;right:22px;width:auto}.sticky .btn{width:auto}}
+  .sticky{position:fixed;left:14px;right:14px;bottom:14px;z-index:50}
+  .sticky .btn{width:100%;box-shadow:0 10px 40px rgba(0,0,0,.8)}
+  @media(min-width:900px){.sticky{left:auto;right:28px;bottom:28px;width:auto}}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<div class="example">Página de exemplo, criada como demonstração. Textos, horários e fotos serão ajustados com os dados reais.</div>
+<div class="example">Página de exemplo · criada como demonstração</div>
 
 <header class="top">
   <div class="wrap">
-    <a href="#inicio" aria-label="Elite Barbearia"><img src="logo.png" alt="Elite Barbearia"></a>
+    <a class="brand" href="#inicio" aria-label="Elite Barbearia"><img src="logo-horizontal.png" alt="Elite Barbearia"></a>
     <nav>
       <a href="#servicos">Serviços</a>
       <a href="#sobre">A barbearia</a>
       <a href="#trabalhos">Trabalhos</a>
-      <a href="#local">Local e horários</a>
+      <a href="#local">Local</a>
     </nav>
-    <a class="btn solid" data-cta="topo" href="#" data-wa style="padding:9px 18px;font-size:14px">Agendar</a>
+    <a class="btn solid sm" data-cta="topo" href="#" data-wa>Agendar</a>
   </div>
 </header>
 
@@ -106,71 +139,77 @@
 
 <section class="hero">
   <div class="wrap">
-    <img class="logo" src="logo.png" alt="Elite Barbearia">
-    <p class="eyebrow">Porto Ferreira</p>
-    <h1>Corte e barba com a precisão que o seu estilo pede.</h1>
-    <p>Agende o seu horário direto pelo WhatsApp, em poucos toques.</p>
+    <img class="logo" src="logo-horizontal.png" alt="Elite Barbearia">
+    <div class="rule"></div>
+    <h1>Seu estilo, <em>executado</em> com precisão.</h1>
+    <p class="sub">Corte, barba e acabamento com hora marcada, num atendimento feito para quem leva a imagem a sério.</p>
     <div class="actions">
       <a class="btn solid" data-cta="hero" href="#" data-wa>
         <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.1.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.1.5.1.7-.1l.9-1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.6.3.1.2.1.8-.1 1.4Z"/></svg>
-        Agendar pelo WhatsApp
+        Agendar horário
       </a>
       <a class="btn ghost" href="#servicos">Ver serviços</a>
     </div>
-    <small>Atendimento com hora marcada.</small>
+    <p class="loc">Porto Ferreira · SP</p>
   </div>
 </section>
 
 <section id="servicos">
   <div class="wrap">
-    <p class="eyebrow">Serviços</p>
-    <h2>O que você encontra aqui</h2>
-    <p class="lead">Escolha o serviço e agende em poucos toques.</p>
-    <div class="grid services">
-      <div class="card"><h3>Barba</h3><div class="meta"><span class="price">R$ 40</span><span class="time">30 min</span></div><a data-cta="proc-barba" data-service="Barba" href="#" data-wa>Agendar este serviço →</a></div>
-      <div class="card"><h3>Cabelo</h3><div class="meta"><span class="price">R$ 45</span><span class="time">30 min</span></div><a data-cta="proc-cabelo" data-service="Cabelo" href="#" data-wa>Agendar este serviço →</a></div>
-      <div class="card"><h3>Cabelo e Barba</h3><div class="meta"><span class="price">R$ 80</span><span class="time">60 min</span></div><a data-cta="proc-cabelo-barba" data-service="Cabelo e Barba" href="#" data-wa>Agendar este serviço →</a></div>
-      <div class="card"><h3>Cabelo e sobrancelha</h3><div class="meta"><span class="price">R$ 55</span><span class="time">30 min</span></div><a data-cta="proc-cabelo-sobrancelha" data-service="Cabelo e sobrancelha" href="#" data-wa>Agendar este serviço →</a></div>
-      <div class="card"><h3>Cabelo, Barba e Sobrancelha</h3><div class="meta"><span class="price">R$ 90</span><span class="time">60 min</span></div><a data-cta="proc-completo" data-service="Cabelo, Barba e Sobrancelha" href="#" data-wa>Agendar este serviço →</a></div>
-      <div class="card"><h3>Corte kids (4 a 7 anos)</h3><div class="meta"><span class="price">R$ 45</span><span class="time">30 min</span></div><a data-cta="proc-kids" data-service="Corte kids (4 a 7 anos)" href="#" data-wa>Agendar este serviço →</a></div>
-      <div class="card"><h3>Corte baby (0 a 3 anos)</h3><div class="meta"><span class="price">R$ 55</span><span class="time">60 min</span></div><a data-cta="proc-baby" data-service="Corte baby (0 a 3 anos)" href="#" data-wa>Agendar este serviço →</a></div>
-      <div class="card"><h3>Hidratação capilar</h3><div class="meta"><span class="price">Consulte</span></div><a data-cta="proc-hidratacao" data-service="Hidratação capilar" href="#" data-wa>Agendar este serviço →</a></div>
+    <div class="reveal">
+      <p class="eyebrow">Serviços</p>
+      <h2>O que você encontra <em>aqui</em></h2>
+      <p class="lead">Escolha o serviço e agende em poucos toques.</p>
+    </div>
+    <div class="menu reveal">
+      <div class="row"><div><h3>Barba</h3><span class="time">30 min</span></div><span class="price">R$ 40</span><a class="btn ghost sm" data-cta="proc-barba" data-service="Barba" href="#" data-wa>Agendar</a></div>
+      <div class="row"><div><h3>Cabelo</h3><span class="time">30 min</span></div><span class="price">R$ 45</span><a class="btn ghost sm" data-cta="proc-cabelo" data-service="Cabelo" href="#" data-wa>Agendar</a></div>
+      <div class="row"><div><h3>Cabelo e Barba</h3><span class="time">60 min</span></div><span class="price">R$ 80</span><a class="btn ghost sm" data-cta="proc-cabelo-barba" data-service="Cabelo e Barba" href="#" data-wa>Agendar</a></div>
+      <div class="row"><div><h3>Cabelo e Sobrancelha</h3><span class="time">30 min</span></div><span class="price">R$ 55</span><a class="btn ghost sm" data-cta="proc-cabelo-sobrancelha" data-service="Cabelo e Sobrancelha" href="#" data-wa>Agendar</a></div>
+      <div class="row"><div><h3>Cabelo, Barba e Sobrancelha</h3><span class="time">60 min</span></div><span class="price">R$ 90</span><a class="btn ghost sm" data-cta="proc-completo" data-service="Cabelo, Barba e Sobrancelha" href="#" data-wa>Agendar</a></div>
+      <div class="row"><div><h3>Corte Kids · 4 a 7 anos</h3><span class="time">30 min</span></div><span class="price">R$ 45</span><a class="btn ghost sm" data-cta="proc-kids" data-service="Corte Kids" href="#" data-wa>Agendar</a></div>
+      <div class="row"><div><h3>Corte Baby · 0 a 3 anos</h3><span class="time">60 min</span></div><span class="price">R$ 55</span><a class="btn ghost sm" data-cta="proc-baby" data-service="Corte Baby" href="#" data-wa>Agendar</a></div>
+      <div class="row"><div><h3>Hidratação Capilar</h3><span class="time">Consulte</span></div><span class="price">—</span><a class="btn ghost sm" data-cta="proc-hidratacao" data-service="Hidratação Capilar" href="#" data-wa>Consultar</a></div>
     </div>
   </div>
 </section>
 
-<section id="sobre">
+<section id="sobre" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
   <div class="wrap about">
-    <div>
+    <div class="reveal">
       <p class="eyebrow">A barbearia</p>
-      <h2>Ambiente de respeito, atendimento de verdade.</h2>
-      <p class="lead">Aqui o cliente é atendido com hora marcada, sem pressa e sem improviso. Um espaço pensado para você sair com o visual que veio buscar.</p>
-      <ul>
-        <li><b>Hora marcada.</b> Você escolhe o dia e o horário pelo WhatsApp.</li>
-        <li><b>Acabamento.</b> Detalhe em cada serviço, do corte ao alinhamento da barba.</li>
-        <li><b>Em Porto Ferreira.</b> Perto de você, com fácil acesso.</li>
-      </ul>
+      <h2>Atendimento de <em>alto nível</em>, do início ao fim.</h2>
+      <p class="lead">Um espaço pensado para você sair com o visual que veio buscar, sem pressa e sem improviso.</p>
+      <div class="pillars">
+        <div class="pillar"><span class="n">01</span><div><b>Hora marcada</b><span>Você escolhe o dia e o horário em poucos toques.</span></div></div>
+        <div class="pillar"><span class="n">02</span><div><b>Acabamento</b><span>Atenção ao detalhe, do corte ao alinhamento da barba.</span></div></div>
+        <div class="pillar"><span class="n">03</span><div><b>Para toda a família</b><span>Do corte baby ao visual completo.</span></div></div>
+      </div>
     </div>
-    <div class="ph">Foto do barbeiro ou do ambiente<br>(a ser enviada pelo cliente)</div>
+    <div class="ph reveal">Foto do barbeiro<br>ou do ambiente</div>
   </div>
 </section>
 
 <section id="trabalhos">
-  <div class="wrap">
-    <p class="eyebrow">Trabalhos</p>
-    <h2>Alguns dos cortes da casa</h2>
-    <p class="lead">Uma galeria organizada, para quem quer ver o estilo antes de agendar.</p>
-    <div class="grid gallery">
+  <div class="wrap center">
+    <div class="reveal">
+      <p class="eyebrow">Trabalhos</p>
+      <h2>O estilo da <em>casa</em></h2>
+      <p class="lead">Veja o resultado antes de agendar.</p>
+    </div>
+    <div class="gallery reveal">
       <div class="ph">Foto 1</div><div class="ph">Foto 2</div><div class="ph">Foto 3</div><div class="ph">Foto 4</div>
     </div>
   </div>
 </section>
 
-<section id="local">
+<section id="local" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
   <div class="wrap">
-    <p class="eyebrow">Local e horários</p>
-    <h2>Venha nos visitar</h2>
-    <div class="info">
+    <div class="reveal">
+      <p class="eyebrow">Local e horários</p>
+      <h2>Venha nos <em>visitar</em></h2>
+    </div>
+    <div class="info reveal">
       <div>
         <h3>Horário de atendimento</h3>
         <ul class="hours">
@@ -178,32 +217,32 @@
           <li><span>Sábado</span><span>00h às 00h</span></li>
           <li><span>Domingo</span><span>Fechado</span></li>
         </ul>
-        <h3 style="margin-top:26px">Endereço</h3>
+        <h3 style="margin-top:36px">Endereço</h3>
         <p class="lead">Rua e número a confirmar, Porto Ferreira, SP.</p>
       </div>
-      <div class="map">Mapa do Google<br>(entra com o endereço real)</div>
+      <div class="map">Mapa do Google<br>com o endereço real</div>
     </div>
   </div>
 </section>
 
 <section class="cta">
-  <div class="wrap">
-    <h2>Pronto para o seu próximo corte?</h2>
-    <p>Fale com a barbearia agora e garanta o seu horário.</p>
-    <a class="btn solid" data-cta="final" href="#" data-wa>Agendar pelo WhatsApp</a>
+  <div class="wrap reveal">
+    <p class="eyebrow" style="justify-content:center">Agende agora</p>
+    <h2>Pronto para o seu <em>próximo corte</em>?</h2>
+    <p>Garanta o seu horário e chegue com tempo de sobra para a melhor versão do seu visual.</p>
+    <a class="btn solid" data-cta="final" href="#" data-wa>Agendar horário</a>
   </div>
 </section>
 
 </main>
 
 <footer>
-  <div class="wrap">
-    Elite Barbearia · Porto Ferreira, SP<br>
-    <span style="font-size:12px">Página de exemplo criada como demonstração.</span>
-  </div>
+  <img src="logo-horizontal.png" alt="Elite Barbearia">
+  Elite Barbearia · Porto Ferreira, SP<br>
+  <span style="font-size:11px;opacity:.7">Página de exemplo criada como demonstração.</span>
 </footer>
 
-<div class="sticky"><a class="btn solid" data-cta="fixo" href="#" data-wa>Agendar pelo WhatsApp</a></div>
+<div class="sticky"><a class="btn solid" data-cta="fixo" href="#" data-wa>Agendar horário</a></div>
 
 <script>
   // Número de TESTE: nunca colocar o número real da barbearia no mockup.
@@ -215,6 +254,13 @@
     a.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
     a.target = "_blank"; a.rel = "noopener";
   });
+  var els = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, {threshold:.12});
+    els.forEach(function(el){ io.observe(el); });
+  } else { els.forEach(function(el){ el.classList.add("in"); }); }
 </script>
 </body>
 </html>
