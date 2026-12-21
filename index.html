@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Elite Barbearia | Porto Ferreira (exemplo)</title>
+<meta name="description" content="Exemplo de página para a Elite Barbearia, Porto Ferreira.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#000000; --bg2:#121212; --line:#262626;
+    --ink:#f5f2ec; --mute:#a8a49c; --accent:#d8cdb8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:700;line-height:1.15}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+  section{padding:72px 0;border-top:1px solid var(--line)}
+  .eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+  h2{font-size:clamp(28px,5vw,40px);margin-bottom:12px}
+  .lead{color:var(--mute);max-width:560px}
+
+  .example{background:var(--accent);color:#111;text-align:center;font-size:12px;padding:7px 12px;letter-spacing:.04em}
+
+  header.top{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  header.top img{height:40px;width:40px;object-fit:cover;border-radius:50%;background:#000}
+  header.top nav{display:flex;gap:22px;font-size:14px;color:var(--mute)}
+  header.top nav a:hover{color:var(--ink)}
+  @media(max-width:640px){header.top nav{display:none}}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 26px;border-radius:2px;font-weight:600;font-size:15px;letter-spacing:.02em;transition:.2s;border:1px solid var(--ink);cursor:pointer}
+  .btn.solid{background:var(--ink);color:#0a0a0a}
+  .btn.solid:hover{background:var(--accent);border-color:var(--accent)}
+  .btn.ghost{background:transparent;color:var(--ink)}
+  .btn.ghost:hover{background:var(--ink);color:#0a0a0a}
+  .btn svg{width:18px;height:18px;fill:currentColor}
+
+  .hero{padding:64px 0 80px;text-align:center;border-top:0}
+  .hero img.logo{width:min(320px,70vw);margin:0 auto 18px;display:block}
+  .hero h1{font-size:clamp(32px,7vw,56px);max-width:760px;margin:0 auto 18px}
+  .hero p{color:var(--mute);max-width:520px;margin:0 auto 30px}
+  .hero .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .hero small{display:block;margin-top:22px;color:var(--mute);font-size:13px}
+
+  .grid{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:34px}
+  .services{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .card{background:var(--bg);padding:30px 26px}
+  .card h3{font-size:22px;margin-bottom:8px}
+  .card .meta{display:flex;gap:14px;align-items:baseline;margin-bottom:18px}.card .price{font-size:20px;color:var(--ink);font-weight:600}.card .time{color:var(--mute);font-size:14px}
+  .card a{font-size:14px;color:var(--accent);border-bottom:1px solid transparent}
+  .card a:hover{border-color:var(--accent)}
+
+  .about{display:grid;gap:40px;grid-template-columns:1fr}
+  @media(min-width:800px){.about{grid-template-columns:1fr 1fr;align-items:center}}
+  .about ul{list-style:none;margin-top:22px}
+  .about li{padding:12px 0;border-bottom:1px solid var(--line);color:var(--mute)}
+  .about li b{color:var(--ink);font-weight:600}
+  .ph{aspect-ratio:4/5;background:linear-gradient(135deg,#161616,#0d0d0d);border:1px dashed #3a3a3a;display:flex;align-items:center;justify-content:center;text-align:center;color:#6d6a63;font-size:13px;padding:18px}
+
+  .gallery{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));background:transparent;border:0;gap:12px}
+  .gallery .ph{aspect-ratio:1/1}
+
+  .info{display:grid;gap:30px;grid-template-columns:1fr;margin-top:34px}
+  @media(min-width:800px){.info{grid-template-columns:1fr 1fr}}
+  .info h3{font-size:20px;margin-bottom:10px}
+  .hours{list-style:none}
+  .hours li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);color:var(--mute);font-size:15px}
+  .hours li span:last-child{color:var(--ink)}
+  .map{aspect-ratio:16/10;background:#101010;border:1px dashed #3a3a3a;display:flex;align-items:center;justify-content:center;color:#6d6a63;font-size:13px;text-align:center;padding:18px}
+
+  .cta{text-align:center}
+  .cta h2{max-width:620px;margin:0 auto 14px}
+  .cta p{color:var(--mute);margin:0 auto 28px;max-width:480px}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 90px;text-align:center;color:var(--mute);font-size:13px}
+
+  .sticky{position:fixed;left:14px;right:14px;bottom:14px;z-index:30}
+  .sticky .btn{width:100%;box-shadow:0 8px 30px rgba(0,0,0,.6)}
+  @media(min-width:800px){.sticky{left:auto;right:22px;width:auto}.sticky .btn{width:auto}}
+</style>
+</head>
+<body>
+
+<div class="example">Página de exemplo, criada como demonstração. Textos, horários e fotos serão ajustados com os dados reais.</div>
+
+<header class="top">
+  <div class="wrap">
+    <a href="#inicio" aria-label="Elite Barbearia"><img src="logo.png" alt="Elite Barbearia"></a>
+    <nav>
+      <a href="#servicos">Serviços</a>
+      <a href="#sobre">A barbearia</a>
+      <a href="#trabalhos">Trabalhos</a>
+      <a href="#local">Local e horários</a>
+    </nav>
+    <a class="btn solid" data-cta="topo" href="#" data-wa style="padding:9px 18px;font-size:14px">Agendar</a>
+  </div>
+</header>
+
+<main id="inicio">
+
+<section class="hero">
+  <div class="wrap">
+    <img class="logo" src="logo.png" alt="Elite Barbearia">
+    <p class="eyebrow">Porto Ferreira</p>
+    <h1>Corte e barba com a precisão que o seu estilo pede.</h1>
+    <p>Agende o seu horário direto pelo WhatsApp, em poucos toques.</p>
+    <div class="actions">
+      <a class="btn solid" data-cta="hero" href="#" data-wa>
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.1.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.1.5.1.7-.1l.9-1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.6.3.1.2.1.8-.1 1.4Z"/></svg>
+        Agendar pelo WhatsApp
+      </a>
+      <a class="btn ghost" href="#servicos">Ver serviços</a>
+    </div>
+    <small>Atendimento com hora marcada.</small>
+  </div>
+</section>
+
+<section id="servicos">
+  <div class="wrap">
+    <p class="eyebrow">Serviços</p>
+    <h2>O que você encontra aqui</h2>
+    <p class="lead">Escolha o serviço e agende em poucos toques.</p>
+    <div class="grid services">
+      <div class="card"><h3>Barba</h3><div class="meta"><span class="price">R$ 40</span><span class="time">30 min</span></div><a data-cta="proc-barba" data-service="Barba" href="#" data-wa>Agendar este serviço →</a></div>
+      <div class="card"><h3>Cabelo</h3><div class="meta"><span class="price">R$ 45</span><span class="time">30 min</span></div><a data-cta="proc-cabelo" data-service="Cabelo" href="#" data-wa>Agendar este serviço →</a></div>
+      <div class="card"><h3>Cabelo e Barba</h3><div class="meta"><span class="price">R$ 80</span><span class="time">60 min</span></div><a data-cta="proc-cabelo-barba" data-service="Cabelo e Barba" href="#" data-wa>Agendar este serviço →</a></div>
+      <div class="card"><h3>Cabelo e sobrancelha</h3><div class="meta"><span class="price">R$ 55</span><span class="time">30 min</span></div><a data-cta="proc-cabelo-sobrancelha" data-service="Cabelo e sobrancelha" href="#" data-wa>Agendar este serviço →</a></div>
+      <div class="card"><h3>Cabelo, Barba e Sobrancelha</h3><div class="meta"><span class="price">R$ 90</span><span class="time">60 min</span></div><a data-cta="proc-completo" data-service="Cabelo, Barba e Sobrancelha" href="#" data-wa>Agendar este serviço →</a></div>
+      <div class="card"><h3>Corte kids (4 a 7 anos)</h3><div class="meta"><span class="price">R$ 45</span><span class="time">30 min</span></div><a data-cta="proc-kids" data-service="Corte kids (4 a 7 anos)" href="#" data-wa>Agendar este serviço →</a></div>
+      <div class="card"><h3>Corte baby (0 a 3 anos)</h3><div class="meta"><span class="price">R$ 55</span><span class="time">60 min</span></div><a data-cta="proc-baby" data-service="Corte baby (0 a 3 anos)" href="#" data-wa>Agendar este serviço →</a></div>
+      <div class="card"><h3>Hidratação capilar</h3><div class="meta"><span class="price">Consulte</span></div><a data-cta="proc-hidratacao" data-service="Hidratação capilar" href="#" data-wa>Agendar este serviço →</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="sobre">
+  <div class="wrap about">
+    <div>
+      <p class="eyebrow">A barbearia</p>
+      <h2>Ambiente de respeito, atendimento de verdade.</h2>
+      <p class="lead">Aqui o cliente é atendido com hora marcada, sem pressa e sem improviso. Um espaço pensado para você sair com o visual que veio buscar.</p>
+      <ul>
+        <li><b>Hora marcada.</b> Você escolhe o dia e o horário pelo WhatsApp.</li>
+        <li><b>Acabamento.</b> Detalhe em cada serviço, do corte ao alinhamento da barba.</li>
+        <li><b>Em Porto Ferreira.</b> Perto de você, com fácil acesso.</li>
+      </ul>
+    </div>
+    <div class="ph">Foto do barbeiro ou do ambiente<br>(a ser enviada pelo cliente)</div>
+  </div>
+</section>
+
+<section id="trabalhos">
+  <div class="wrap">
+    <p class="eyebrow">Trabalhos</p>
+    <h2>Alguns dos cortes da casa</h2>
+    <p class="lead">Uma galeria organizada, para quem quer ver o estilo antes de agendar.</p>
+    <div class="grid gallery">
+      <div class="ph">Foto 1</div><div class="ph">Foto 2</div><div class="ph">Foto 3</div><div class="ph">Foto 4</div>
+    </div>
+  </div>
+</section>
+
+<section id="local">
+  <div class="wrap">
+    <p class="eyebrow">Local e horários</p>
+    <h2>Venha nos visitar</h2>
+    <div class="info">
+      <div>
+        <h3>Horário de atendimento</h3>
+        <ul class="hours">
+          <li><span>Segunda a sexta</span><span>00h às 00h</span></li>
+          <li><span>Sábado</span><span>00h às 00h</span></li>
+          <li><span>Domingo</span><span>Fechado</span></li>
+        </ul>
+        <h3 style="margin-top:26px">Endereço</h3>
+        <p class="lead">Rua e número a confirmar, Porto Ferreira, SP.</p>
+      </div>
+      <div class="map">Mapa do Google<br>(entra com o endereço real)</div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Pronto para o seu próximo corte?</h2>
+    <p>Fale com a barbearia agora e garanta o seu horário.</p>
+    <a class="btn solid" data-cta="final" href="#" data-wa>Agendar pelo WhatsApp</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Elite Barbearia · Porto Ferreira, SP<br>
+    <span style="font-size:12px">Página de exemplo criada como demonstração.</span>
+  </div>
+</footer>
+
+<div class="sticky"><a class="btn solid" data-cta="fixo" href="#" data-wa>Agendar pelo WhatsApp</a></div>
+
+<script>
+  // Número de TESTE: nunca colocar o número real da barbearia no mockup.
+  var WHATSAPP = "5500000000000";
+  var BASE_MSG = "Olá! Vi a página da Elite Barbearia e quero agendar um horário.";
+  document.querySelectorAll("[data-wa]").forEach(function(a){
+    var s = a.getAttribute("data-service");
+    var msg = s ? "Olá! Quero agendar: " + s + "." : BASE_MSG;
+    a.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
+    a.target = "_blank"; a.rel = "noopener";
+  });
+</script>
+</body>
+</html>
