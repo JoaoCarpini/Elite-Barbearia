@@ -95,6 +95,9 @@
   .ph.photo img{width:100%;height:100%;object-fit:cover;mix-blend-mode:normal;display:block}
   #sobre .ph.photo img{object-position:30% 40%}
 
+  .dots{display:none}
+  .gallery{position:relative}
+
   /* GALLERY */
   .gallery{display:grid;gap:18px;margin-top:54px;grid-template-columns:1fr}
   @media(min-width:640px){.gallery{grid-template-columns:repeat(3,1fr)}}
@@ -152,6 +155,9 @@
     .gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:40px -22px 0;padding:0 22px;scroll-padding:0 22px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
     .gallery::-webkit-scrollbar{display:none}
     .gallery .ph{flex:0 0 80%;scroll-snap-align:center;aspect-ratio:4/5}
+    .dots{display:flex;justify-content:center;gap:8px;margin-top:20px}
+    .dots i{width:7px;height:7px;border-radius:50%;background:var(--line2);transition:.3s}
+    .dots i.on{background:var(--gold);width:22px;border-radius:4px}
     .info{gap:40px;margin-top:36px}
     .map{min-height:240px}
     .cta p{font-size:16px;margin-bottom:30px}
@@ -302,6 +308,37 @@
   var sticky = document.querySelector(".sticky");
   function toggleSticky(){ sticky.classList.toggle("show", window.scrollY > 520); }
   window.addEventListener("scroll", toggleSticky, {passive:true}); toggleSticky();
+
+  // Carrossel automático da galeria (só no celular, onde as fotos rolam na horizontal)
+  (function(){
+    var gal = document.querySelector(".gallery");
+    if (!gal) return;
+    var slides = Array.prototype.slice.call(gal.children);
+    var dots = document.createElement("div"); dots.className = "dots";
+    slides.forEach(function(){ dots.appendChild(document.createElement("i")); });
+    gal.parentNode.insertBefore(dots, gal.nextSibling);
+    var timer = null, idle = null, visible = false, cur = 0;
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function scrolls(){ return gal.scrollWidth > gal.clientWidth + 4; }
+    function padL(){ return parseFloat(getComputedStyle(gal).paddingLeft) || 0; }
+    function nearest(){
+      var best = 0, d = 1e9;
+      slides.forEach(function(el,i){ var x = Math.abs(el.offsetLeft - padL() - gal.scrollLeft); if (x < d){ d = x; best = i; } });
+      return best;
+    }
+    function mark(i){ cur = i; Array.prototype.forEach.call(dots.children, function(el,k){ el.classList.toggle("on", k === i); }); }
+    function go(i){ gal.scrollTo({left: slides[i].offsetLeft - padL(), behavior: "smooth"}); mark(i); }
+    function tick(){ if (!visible || !scrolls()) return; go((nearest() + 1) % slides.length); }
+    function start(){ stop(); if (reduce) return; timer = setInterval(tick, 3500); }
+    function stop(){ if (timer){ clearInterval(timer); timer = null; } }
+    function pauseThenResume(){ stop(); clearTimeout(idle); idle = setTimeout(start, 6000); }
+    gal.addEventListener("scroll", function(){ mark(nearest()); }, {passive:true});
+    ["touchstart","pointerdown","wheel"].forEach(function(ev){ gal.addEventListener(ev, pauseThenResume, {passive:true}); });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function(es){ visible = es[0].isIntersecting; }, {threshold:.4}).observe(gal);
+    } else { visible = true; }
+    mark(0); start();
+  })();
   var els = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function(es){
