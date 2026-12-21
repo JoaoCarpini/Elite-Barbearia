@@ -323,6 +323,15 @@
     a.href = BOOKING_URL;
     a.removeAttribute("target"); a.removeAttribute("rel");
   });
+  // Android: se o app AppBarber estiver instalado e aceitar o link da barbearia, abre direto nele; senão, vai para a Play Store.
+  (function(){
+    var a = document.querySelector('[data-cta="app-android"]');
+    if (!a || !/Android/i.test(navigator.userAgent)) return;
+    var store = "https://play.google.com/store/apps/details?id=br.com.starapp.appbarbercli";
+    var path = BOOKING_URL.replace("https://", "");
+    a.href = "intent://" + path + "#Intent;scheme=https;package=br.com.starapp.appbarbercli;S.browser_fallback_url=" + encodeURIComponent(store) + ";end";
+    a.removeAttribute("target"); a.removeAttribute("rel");
+  })();
   var sticky = document.querySelector(".sticky");
   function toggleSticky(){ sticky.classList.toggle("show", window.scrollY > 520); }
   window.addEventListener("scroll", toggleSticky, {passive:true}); toggleSticky();
