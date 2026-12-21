@@ -199,7 +199,7 @@
     <p class="sub">Corte, barba e acabamento com hora marcada, num atendimento feito para quem leva a imagem a sério.</p>
     <div class="actions">
       <a class="btn solid" data-cta="hero" href="#" data-wa>
-        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.1.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.1.5.1.7-.1l.9-1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.6.3.1.2.1.8-.1 1.4Z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3V2Zm13 8H4v9h16v-9Zm0-4H4v2h16V6Z"/></svg>
         Agendar horário
       </a>
       <a class="btn ghost" href="#servicos">Ver serviços</a>
@@ -300,14 +300,12 @@
 <div class="sticky"><a class="btn solid" data-cta="fixo" href="#" data-wa>Agendar horário</a></div>
 
 <script>
-  // Número de TESTE: nunca colocar o número real da barbearia no mockup.
-  var WHATSAPP = "5500000000000";
-  var BASE_MSG = "Olá! Vi a página da Elite Barbearia e quero agendar um horário.";
+  // Agendamento pelo AppBarber (link público da barbearia, sem parâmetros de rastreio).
+  // Abre na mesma aba: no celular com o app instalado, o sistema pode oferecer abrir direto no app.
+  var BOOKING_URL = "https://sites.appbarber.com.br/oslanbarber-eo98";
   document.querySelectorAll("[data-wa]").forEach(function(a){
-    var s = a.getAttribute("data-service");
-    var msg = s ? "Olá! Quero agendar: " + s + "." : BASE_MSG;
-    a.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
-    a.target = "_blank"; a.rel = "noopener";
+    a.href = BOOKING_URL;
+    a.removeAttribute("target"); a.removeAttribute("rel");
   });
   var sticky = document.querySelector(".sticky");
   function toggleSticky(){ sticky.classList.toggle("show", window.scrollY > 520); }
